@@ -1,0 +1,8 @@
+name: Autofix
+on: { pull_request: { types: [opened, synchronize, reopened] } }
+permissions: { contents: write, actions: write, pull-requests: read }
+concurrency: { group: autofix-${{ github.head_ref }}, cancel-in-progress: true }
+jobs:
+  autofix:
+    uses: jvishnefske/.github/.github/workflows/autofix.yml@main
+    with: { formatters: "cargo-fmt", ci-workflows: "ci.yml" }
